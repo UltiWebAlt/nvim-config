@@ -1,17 +1,12 @@
 return {
   "saghen/blink.cmp",
   opts = {
+    keymap = {
+      ["<C-space>"] = { "accept", "show", "show_documentation", "hide_documentation", "fallback" },
+    },
     cmdline = {
       keymap = {
-        ["<C-space>"] = {
-          function(cmp)
-            if vim.fn.getcmdtype() == ":" then
-              return cmp.select_and_accept()
-            end
-          end,
-          "show",
-          "fallback",
-        },
+        ["<C-space>"] = { "accept", "show", "fallback" },
       },
     },
     completion = {

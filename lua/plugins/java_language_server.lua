@@ -11,12 +11,23 @@ return {
       servers = {
         -- LazyVim's Java extra starts jdtls; avoid attaching a second Java server.
         java_language_server = { enabled = false },
+        -- Use the system installation rather than Mason's stale snapshot.
+        jdtls = { mason = false },
       },
     },
   },
   {
     "mfussenegger/nvim-jdtls",
     opts = function(_, opts)
+      -- Mason prepends its bin directory and may leave a broken jdtls link.
+      -- Its default Lombok argument also points into the Mason package.
+      opts.cmd = { "/usr/bin/jdtls" }
+      local lombok = vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar")
+      if vim.fn.filereadable(lombok) == 1 then
+        table.insert(opts.cmd, "--jvm-arg=-javaagent:" .. lombok)
+      else
+        vim.notify("JDTLS Lombok agent not found: " .. lombok, vim.log.levels.WARN)
+      end
       -- JDTLS requires Java 25; project builds can keep using their own JDK.
       local java = vim.fn.expand("~/.sdkman/candidates/java/25.0.4+1.1-zulu/bin/java")
       if vim.fn.executable(java) == 1 then

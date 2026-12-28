@@ -21,7 +21,7 @@ return {
       },
 
       -- Filetypes or exact filenames that trigger template insertion
-      patterns = { "python", "lua", "sh", "zsh", "LICENSE" },
+      patterns = { "python", "lua", "sh", "zsh", "LICENSE", "md" },
 
       -- Automatically insert if only one template exists for the pattern
     },

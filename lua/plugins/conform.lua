@@ -5,6 +5,7 @@ return {
       sh = { "shfmt" },
       bash = { "shfmt" },
       zsh = { "shfmt" },
+      markdown = { "mdformat", "markdownlint-cli2" },
     },
   },
 }

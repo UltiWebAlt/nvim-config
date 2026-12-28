@@ -57,3 +57,11 @@ vim.api.nvim_create_autocmd("BufWritePost", {
     end
   end,
 })
+
+vim.api.nvim_create_user_command("ComposeScratch", function()
+  vim.cmd("enew")
+  vim.api.nvim_buf_set_name(0, vim.fn.tempname() .. "-compose.yaml")
+  vim.bo.filetype = "yaml.docker-compose"
+  vim.bo.swapfile = false
+  vim.bo.bufhidden = "wipe"
+end, {})
